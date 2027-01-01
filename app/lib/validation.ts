@@ -23,7 +23,8 @@ export function parseFormData<T extends z.ZodType>(
     return { success: true, data: result.data };
   }
 
-  const fieldErrors = result.error.flatten().fieldErrors;
+  const fieldErrors: Record<string, string[] | undefined> =
+    result.error.flatten().fieldErrors;
   const errors: Record<string, string> = {};
   for (const [key, messages] of Object.entries(fieldErrors)) {
     if (messages && messages.length > 0) {
@@ -66,7 +67,8 @@ export async function parseJsonBody<T extends z.ZodType>(
     return { success: true, data: result.data };
   }
 
-  const fieldErrors = result.error.flatten().fieldErrors;
+  const fieldErrors: Record<string, string[] | undefined> =
+    result.error.flatten().fieldErrors;
   const errors: Record<string, string> = {};
   for (const [key, messages] of Object.entries(fieldErrors)) {
     if (messages && messages.length > 0) {
